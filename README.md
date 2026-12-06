@@ -98,3 +98,5 @@ Develop and validate every stage on a single month first (January 2025), then ba
 - [ ] Ingestion
 - [ ] Bronze / Silver / Gold
 - [ ] Analysis and write-up
+
+simple status check
