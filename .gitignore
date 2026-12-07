@@ -1,0 +1,14 @@
+
+# Local environment
+.venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+.virtual_documents/
+
+# Python / OS / tooling
+__pycache__/
+.pytest_cache/
+.DS_Store
+.databricks/
