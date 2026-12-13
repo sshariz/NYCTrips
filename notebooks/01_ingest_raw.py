@@ -6,6 +6,16 @@ VOL = "/Volumes/workspace/nyc_taxi/raw"
 MONTH = "2025-01"
 
 def download(url: str, dest: str) -> str:
+    """
+    Download a file from `url` to `dest`, skipping it if it already exists.
+
+    Creates parent directories as needed, streams the file to disk in 1 MB
+    chunks, and verifies the final size against the Content-Length header.
+    On any failure (including a size mismatch) the partial file is deleted
+    and the exception is re-raised, so `dest` is never left incomplete.
+
+    Returns "skipped (exists)" or "downloaded".
+    """
     if os.path.exists(dest):
         return "skipped (exists)"
     os.makedirs(os.path.dirname(dest), exist_ok=True)

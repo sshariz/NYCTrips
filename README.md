@@ -94,7 +94,7 @@ Develop and validate every stage on a single month first (January 2025), then ba
 ## Status
 - [x] Feasibility
 - [x] Scope definition
-- [ ] Workflow and tooling decisions
-- [ ] Ingestion
+- [X] Workflow and tooling decisions
+- [X] Ingestion
 - [ ] Bronze / Silver / Gold
 - [ ] Analysis and write-up
