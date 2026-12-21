@@ -7,9 +7,16 @@
 .ipynb_checkpoints/
 .virtual_documents/
 
-# Python / OS / tooling
-__pycache__/
-.pytest_cache/
-.DS_Store
-.databricks/
+# Local exploration (not committed)
 scratch/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Databricks (Asset Bundles state)
+.databricks/
+
+# OS
+.DS_Store
