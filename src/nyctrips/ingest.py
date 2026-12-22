@@ -34,6 +34,9 @@ def shift_month(month: str, delta: int) -> str:
     idx = y * 12 + (m - 1) + delta
     return f"{idx // 12:04d}-{idx % 12 + 1:02d}"
 
+def month_bounds(month: str) -> tuple[str, str]:
+    """Return ('YYYY-MM-01', first day of the next month) for a 'YYYY-MM' string; end is exclusive."""
+    return f"{month}-01", f"{shift_month(month, 1)}-01"
 
 def source_url(dataset: str, month: str) -> str:
     return f"{BASE_URL}/trip-data/{dataset}_tripdata_{month}.parquet"
