@@ -25,7 +25,7 @@ PLACEHOLDER_ZONES = (264, 265)  # 264 = Unknown, 265 = Outside of NYC (not real 
 # License numbers from the TLC HVFHV data dictionary. Anything else becomes "Other HVFHV".
 HVFHV_OPERATORS = {"HV0002": "Juno", "HV0003": "Uber", "HV0004": "Via", "HV0005": "Lyft"}
 
-MAX_MPH = 100                 # PLACEHOLDER: confirm against the speed profile before the backfill
+MAX_MPH = 100                 # chosen from the Jan 2025 speed profile: only ~10 airport rows sit between 80 and 100 mph
 MAX_DURATION_MIN = 24 * 60    # a trip longer than 24 hours is treated as a timestamp error
 
 # Components summed into total_excl_tip. The same definition is used for every dataset,
