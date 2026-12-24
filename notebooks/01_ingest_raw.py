@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 01 - Land raw files
 # MAGIC Probes each TLC dataset/month, downloads new or changed files into the raw Volume, and records every file in `bronze.ingestion_log`. Idempotent and resumable.
@@ -15,7 +19,7 @@ from nyctrips.config import DATASETS, RAW_VOLUME, START_MONTH
 
 START = START_MONTH
 END_MONTH = None
-MAX_DOWNLOADS = 10  # cap per run to protect Free Edition quota
+MAX_DOWNLOADS = 9  # cap per run to protect Free Edition quota
 
 # COMMAND ----------
 

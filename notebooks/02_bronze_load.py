@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 02 - Load Bronze
 # MAGIC Loads landed files that are new or re-landed into Bronze Delta tables (raw columns + metadata). Month-level replace keeps reruns idempotent, and each load is reconciled to the raw file's row count.
@@ -15,7 +19,7 @@ from nyctrips.config import DATASETS, RAW_VOLUME, START_MONTH
 
 START = START_MONTH
 END_MONTH = None
-MAX_LOADS = 10  # cap per run to protect Free Edition quota
+MAX_LOADS = 9  # cap per run to protect Free Edition quota
 
 # COMMAND ----------
 

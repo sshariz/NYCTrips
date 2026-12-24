@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 03 - Build Silver
 # MAGIC Builds `silver.airport_trips` (airport trips unified across Yellow, Green, and HVFHV) and `silver.airport_trips_quarantine` from Bronze. Idempotent per dataset-month, and every slice is reconciled: Bronze airport rows = valid + quarantined.
@@ -15,7 +19,7 @@ from nyctrips.config import DATASETS, START_MONTH
 
 START = START_MONTH
 END_MONTH = None
-MAX_BUILDS = 10
+MAX_BUILDS = 9
 
 # COMMAND ----------
 
