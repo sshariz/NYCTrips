@@ -70,7 +70,62 @@ jupyter lab                      # or: python <script>.py
 
 
 
+***
 
+## Backfill runbook (Jan 2024 to latest)
 
+Run in the Databricks workspace. No code edits are needed: `START` defaults to 2024-01 and `END_MONTH` to the current month. Each notebook handles at most 9 files per run (3 months), and `ingestion_log` records progress, so every run resumes where the last one stopped.
 
+**One round (repeat until done)**
+1. Run `01_ingest_raw` (Run all). Check the `Counter` line.
+2. Run `02_bronze_load` (Run all). It loads what 01 landed.
+3. Run `03_silver_build` (Run all). It builds what 02 loaded.
+
+Always run 01, then 02, then 03. A full backfill is about 10 to 11 rounds.
+
+**Reading the output**
+| Output | Meaning |
+|---|---|
+| `download` / `loaded` / `built` | Work done this run |
+| `deferred` | Cap reached, more work remains: run another round |
+| `skip` / `adopt` | Already landed (01 only), nothing to do |
+| `unpublished` | Not published by TLC yet: fine for recent months |
+| `error`, or the notebook stops on an assertion | A slice failed: see "If something fails" |
+
+**Done when** a full round shows no `download` or `deferred` in 01 and an empty `Counter()` in 02 and 03. Confirm with this cell (empty result = fully caught up):
+
+```python
+# Backfill status: list dataset-months that landed but are not loaded, or loaded but not built in Silver (empty = caught up)
+spark.sql("""
+    SELECT dataset, month,
+           max(event_ts) FILTER (WHERE event = 'landed')        AS landed,
+           max(event_ts) FILTER (WHERE event = 'loaded')        AS loaded,
+           max(event_ts) FILTER (WHERE event = 'silver_loaded') AS silver
+    FROM workspace.bronze.ingestion_log
+    GROUP BY dataset, month
+    HAVING loaded IS NULL OR loaded < landed OR silver IS NULL OR silver < loaded
+    ORDER BY month, dataset
+""").show()
+```
+
+**If something fails**
+- Find the failing slice (newest first):
+```python
+# Show the 10 most recent error events from the ingestion log
+spark.table("workspace.bronze.ingestion_log").filter("event = 'error'").orderBy("event_ts", ascending=False).show(10, truncate=False)
+```
+- Fix the cause, then rerun the same notebook. Only unfinished slices run again.
+- If compute shuts down (Free Edition quota), stop and resume the next day. Nothing is lost.
+
+**After the backfill**
+```python
+# Silver rows per month and dataset (valid vs quarantined): look for gaps or sudden jumps
+silver.slice_summary(spark).show(200)
+```
+```python
+# HVFHV operator mix per month at airports: do Juno or Via ever appear?
+from pyspark.sql import functions as F
+(spark.table("workspace.silver.airport_trips").filter("source_dataset = 'fhvhv'")
+    .groupBy("source_month", "operator").count().orderBy("source_month", "operator").show(200))
+```
 
