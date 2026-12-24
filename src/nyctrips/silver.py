@@ -342,7 +342,7 @@ def slice_summary(spark):
     keys = ["source_dataset", "source_month"]
     valid = spark.table(SILVER_TRIPS).groupBy(*keys).count().withColumnRenamed("count", "valid")
     quar = spark.table(SILVER_QUARANTINE).groupBy(*keys).count().withColumnRenamed("count", "quarantined")
-    return valid.join(quar, keys, "full_outer").orderBy(*keys)
+    return valid.join(quar, keys, "full_outer").na.fill(0, ["valid", "quarantined"]).orderBy(*keys)
 
 
 def quarantine_report(spark):
